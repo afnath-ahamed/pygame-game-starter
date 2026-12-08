@@ -6,7 +6,7 @@ A small Pygame template with a resizable window, a configurable title, and a bac
 
 1. Select **Use this template** on GitHub and clone your new repository.
 2. Edit `settings.toml` to set your game title and initial window dimensions.
-3. Replace `assets/background.png` or point `background` to another image. Keep important art away from the edges so it survives cropping in tall or wide windows.
+3. Replace `assets/background-image.png` or point `background` to another image. Keep important art away from the edges so it survives cropping in tall or wide windows.
 
 Run with Python 3.12. A virtual environment is recommended.
 

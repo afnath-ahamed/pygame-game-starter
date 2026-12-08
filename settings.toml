@@ -2,4 +2,4 @@
 title = "Pygame Starter"
 width = 1280
 height = 720
-background = "assets/background.png"
+background = "assets/background-image.png"
