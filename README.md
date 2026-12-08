@@ -19,6 +19,20 @@ The title menu includes **Start Game**, **Settings**, and **Quit**. Use the mous
 
 Run the same tests used in CI with `python -m unittest discover -s tests -v`.
 
+## Settings
+
+- **Display** selects window mode, window size, and frame rate. Confirm fullscreen
+  changes within 10 seconds or the previous mode returns.
+- **Audio** shows the status of audio support. Volume controls will appear once
+  audio is connected.
+- **Accessibility** adjusts UI scale, text size, and the contrast of focus outlines.
+- **Controls** rebinds menu movement and value adjustment. Enter or Space confirms,
+  Escape goes back, and Tab changes focus.
+
+Display mode, a chosen window preset, accessibility, and bindings save to your
+user preferences. Drag resizing only affects the current session. Restore Defaults
+applies to the selected category.
+
 ## Project layout
 
 `main.py` launches the game. `game/app.py` handles the window and screen

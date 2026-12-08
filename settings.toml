@@ -4,3 +4,7 @@ title = "Pygame Starter"
 width = 1280
 height = 720
 background = "assets/background-image.png"
+
+[display]
+fullscreen = false
+frame_rate = 60
