@@ -26,6 +26,11 @@ transitions, `game/menu.py` handles menu drawing and input, and
 `game/config.py` loads the project defaults. Images live in `assets/`
 and automated checks in `tests/`.
 
+Edit `theme.toml` to customize the menu palette, button and focus borders,
+font sizes, and layout in logical pixels. To use your own font, put the font
+file in `assets/` and set `typography.font_file` to its path. The default uses
+Pygame's bundled font.
+
 ## Protect the default branch
 
 A repository generated from this template gets the workflow files. Set up protection in the new repository after both checks pass. Run **Tests** from the **Actions** tab if a first run is needed.
