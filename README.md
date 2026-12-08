@@ -5,7 +5,7 @@ A small Pygame template with a resizable window, a configurable title, and a bac
 ## Start a game
 
 1. Select **Use this template** on GitHub and clone your new repository.
-2. Edit `settings.toml` to set your game title and initial window dimensions.
+2. Edit `settings.toml` to set your game title, initial window dimensions, and a unique game ID for saved player preferences.
 3. Replace `assets/background-image.png` or point `background` to another image. Keep important art away from the edges so it survives cropping in tall or wide windows.
 
 Run with Python 3.12. A virtual environment is recommended.
@@ -14,6 +14,8 @@ Run with Python 3.12. A virtual environment is recommended.
 python -m pip install -r requirements.txt
 python main.py
 ```
+
+The title menu includes **Start Game**, **Settings**, and **Quit**. Use the mouse or the arrow keys and Enter. Escape returns to the title from the game or settings screen. Display mode is saved separately for each player. Add your gameplay rendering and input to the game screen represented by `Screen.GAME`.
 
 Run the same tests used in CI with `python -m unittest discover -s tests -v`.
 
