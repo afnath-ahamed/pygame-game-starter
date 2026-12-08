@@ -19,6 +19,13 @@ The title menu includes **Start Game**, **Settings**, and **Quit**. Use the mous
 
 Run the same tests used in CI with `python -m unittest discover -s tests -v`.
 
+## Project layout
+
+`main.py` launches the game. `game/app.py` handles the window and screen
+transitions, `game/menu.py` handles menu drawing and input, and
+`game/config.py` loads the project defaults. Images live in `assets/`
+and automated checks in `tests/`.
+
 ## Protect the default branch
 
 A repository generated from this template gets the workflow files. Set up protection in the new repository after both checks pass. Run **Tests** from the **Actions** tab if a first run is needed.

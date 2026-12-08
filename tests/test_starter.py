@@ -2,7 +2,7 @@ import unittest
 
 import pygame
 
-from main import fit_background
+from game.app import fit_background
 
 
 class StarterTests(unittest.TestCase):
