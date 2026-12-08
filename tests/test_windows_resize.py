@@ -1,10 +1,6 @@
 import sys
 import unittest
-from unittest.mock import patch
-
-import pygame
-
-from main import background_crop
+from unittest.mock import Mock, patch
 
 
 @unittest.skipUnless(sys.platform == "win32", "Requires the Win32 resize handler")
@@ -12,14 +8,14 @@ class WindowsResizeTests(unittest.TestCase):
     def test_repaints_during_native_resize_and_removes_handler_on_exit(self):
         import windows_resize as native
 
-        image = pygame.Surface((32, 24))
+        draw_frame = Mock()
         with (
             patch.object(native.controls, "SetWindowSubclass", return_value=True) as install,
             patch.object(native.controls, "RemoveWindowSubclass") as remove,
             patch.object(native.controls, "DefSubclassProc", return_value=77),
-            patch.object(native, "_paint_background") as paint,
+            patch.object(native, "_paint_frame") as paint,
         ):
-            with native.repaint_during_resize(1, image, background_crop):
+            with native.repaint_during_resize(1, draw_frame):
                 callback = install.call_args.args[1]
                 self.assertEqual(callback(1, native.WM_SIZE, 0, 0, 1, 0), 77)
                 paint.assert_not_called()
@@ -29,6 +25,7 @@ class WindowsResizeTests(unittest.TestCase):
                 self.assertEqual(callback(1, native.WM_SIZE, 0, 0, 1, 0), 77)
                 self.assertEqual(callback(1, native.WM_PAINT, 0, 0, 1, 0), 77)
                 self.assertEqual(paint.call_count, 2)
+                paint.assert_called_with(1, draw_frame)
 
                 callback(1, native.WM_EXITSIZEMOVE, 0, 0, 1, 0)
                 callback(1, native.WM_PAINT, 0, 0, 1, 0)

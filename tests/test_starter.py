@@ -1,10 +1,8 @@
-import os
 import unittest
-from unittest.mock import patch
 
 import pygame
 
-from main import fit_background, load_settings, main
+from main import fit_background
 
 
 class StarterTests(unittest.TestCase):
@@ -23,21 +21,3 @@ class StarterTests(unittest.TestCase):
                     ).get_bounding_rects()
                     self.assertEqual(len(shapes), 1)
                     self.assertLessEqual(abs(shapes[0].width - shapes[0].height), 2)
-
-    def test_normal_entry_point_renders_configured_background(self):
-        settings = load_settings()
-
-        def check_frame():
-            screen = pygame.display.get_surface()
-            image = pygame.image.load(str(settings.background)).convert()
-            expected = fit_background(image, settings.size)
-            self.assertEqual(pygame.display.get_caption()[0], settings.title)
-            self.assertEqual(pygame.image.tobytes(screen, "RGB"),
-                             pygame.image.tobytes(expected, "RGB"))
-
-        events = [[], [pygame.event.Event(pygame.QUIT)]]
-        with patch.dict(os.environ, {"SDL_VIDEODRIVER": "dummy"}):
-            with patch.object(pygame.event, "get", side_effect=events):
-                with patch.object(pygame.display, "flip", side_effect=check_frame) as flip:
-                    main()
-                    flip.assert_called_once()

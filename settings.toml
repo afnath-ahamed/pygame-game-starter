@@ -1,4 +1,5 @@
 [game]
+id = "pygame-game-starter"
 title = "Pygame Starter"
 width = 1280
 height = 720
