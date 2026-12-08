@@ -1,6 +1,6 @@
 # Pygame Game Starter
 
-A small Pygame template with a resizable window, a configurable title, and a background that fills the window. The image keeps its proportions and crops from the center as needed.
+A small Pygame template with a resizable window, a configurable title, and a background that fills the window. The image keeps its proportions and crops from the center as needed. On Windows it also redraws while you drag the window edge.
 
 ## Start a game
 
